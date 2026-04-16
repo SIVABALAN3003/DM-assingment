@@ -1,0 +1,1401 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>Dynafluxa — Final Year Projects, Delivered</title>  
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">  
+<style>  
+  :root {  
+    --ink: #0f0d0a;  
+    --cream: #f5f0e8;  
+    --rust: #c94c1e;  
+    --gold: #d4a843;  
+    --slate: #2a2520;  
+    --muted: #7a7068;  
+  }  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(--cream);
+color: var(--ink);
+font-family: 'DM Sans', sans-serif;
+font-weight: 300;
+overflow-x: hidden;
+}
+
+/* ── NOISE TEXTURE ── */
+body::before {
+content: '';
+position: fixed;
+inset: 0;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+pointer-events: none;
+z-index: 9999;
+opacity: 0.6;
+}
+
+/* ── NAV ── */
+nav {
+position: fixed;
+top: 0; left: 0; right: 0;
+z-index: 100;
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 1.4rem 3rem;
+border-bottom: 1px solid rgba(15,13,10,0.12);
+background: rgba(245,240,232,0.85);
+backdrop-filter: blur(12px);
+}
+
+.nav-logo {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 4.6rem;
+letter-spacing: 0.08em;
+color: var(--ink);
+text-decoration: none;
+}
+
+.nav-logo span { color: var(--rust); }
+
+.nav-links {
+display: flex;
+gap: 2.5rem;
+list-style: none;
+}
+
+.nav-links a {
+text-decoration: none;
+color: var(--muted);
+font-size: 0.82rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--ink); }
+
+.nav-cta {
+background: var(--ink);
+color: var(--cream) !important;
+padding: 0.6rem 1.4rem;
+border-radius: 2px;
+transition: background 0.2s !important;
+}
+
+.nav-cta:hover { background: var(--rust) !important; color: var(--cream) !important; }
+
+/* ── HERO ── */
+.hero {
+min-height: 100vh;
+display: grid;
+grid-template-columns: 1fr 1fr;
+padding-top: 80px;
+overflow: hidden;
+}
+
+.hero-left {
+display: flex;
+flex-direction: column;
+justify-content: center;
+padding: 5rem 3rem 5rem 5rem;
+position: relative;
+}
+
+.hero-eyebrow {
+font-size: 0.75rem;
+letter-spacing: 0.22em;
+text-transform: uppercase;
+color: var(--rust);
+margin-bottom: 1.5rem;
+display: flex;
+align-items: center;
+gap: 0.8rem;
+opacity: 0;
+animation: fadeUp 0.7s 0.2s forwards;
+}
+
+.hero-eyebrow::before {
+content: '';
+width: 32px;
+height: 1px;
+background: var(--rust);
+}
+
+.hero-title {
+font-family: 'Bebas Neue', sans-serif;
+font-size: clamp(4rem, 7vw, 6.5rem);
+line-height: 0.92;
+letter-spacing: 0.02em;
+color: var(--ink);
+margin-bottom: 0.3rem;
+opacity: 0;
+animation: fadeUp 0.7s 0.35s forwards;
+}
+
+.hero-title-italic {
+font-family: 'DM Serif Display', serif;
+font-style: italic;
+font-size: clamp(3.5rem, 6vw, 5.8rem);
+color: var(--rust);
+display: block;
+opacity: 0;
+animation: fadeUp 0.7s 0.5s forwards;
+}
+
+.hero-sub {
+font-size: 1.05rem;
+line-height: 1.7;
+color: var(--muted);
+max-width: 420px;
+margin: 2rem 0 2.5rem;
+opacity: 0;
+animation: fadeUp 0.7s 0.65s forwards;
+}
+
+.hero-actions {
+display: flex;
+gap: 1rem;
+align-items: center;
+opacity: 0;
+animation: fadeUp 0.7s 0.8s forwards;
+}
+
+.btn-primary {
+background: var(--rust);
+color: var(--cream);
+padding: 0.9rem 2rem;
+border: none;
+border-radius: 2px;
+font-family: 'DM Sans', sans-serif;
+font-size: 0.85rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+cursor: pointer;
+text-decoration: none;
+transition: background 0.2s, transform 0.15s;
+display: inline-block;
+}
+
+.btn-primary:hover { background: var(--ink); transform: translateY(-2px); }
+
+.btn-ghost {
+color: var(--ink);
+font-size: 0.85rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+text-decoration: none;
+display: flex;
+align-items: center;
+gap: 0.5rem;
+transition: gap 0.2s;
+}
+
+.btn-ghost:hover { gap: 0.9rem; }
+.btn-ghost::after { content: '→'; }
+
+.hero-stats {
+display: flex;
+gap: 2.5rem;
+margin-top: 3.5rem;
+padding-top: 2rem;
+border-top: 1px solid rgba(15,13,10,0.12);
+opacity: 0;
+animation: fadeUp 0.7s 0.95s forwards;
+}
+
+.stat-num {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 2.2rem;
+letter-spacing: 0.04em;
+color: var(--ink);
+display: block;
+}
+
+.stat-label {
+font-size: 0.72rem;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+color: var(--muted);
+}
+
+/* ── HERO RIGHT ── */
+.hero-right {
+position: relative;
+background: var(--slate);
+display: flex;
+align-items: center;
+justify-content: center;
+overflow: hidden;
+}
+
+.hero-right::before {
+content: '';
+position: absolute;
+width: 600px;
+height: 600px;
+border-radius: 50%;
+background: radial-gradient(circle, rgba(201,76,30,0.2) 0%, transparent 70%);
+top: 50%;
+left: 50%;
+transform: translate(-50%,-50%);
+}
+
+.floating-card {
+background: rgba(245,240,232,0.06);
+border: 1px solid rgba(245,240,232,0.12);
+border-radius: 6px;
+padding: 1.4rem 1.8rem;
+position: absolute;
+backdrop-filter: blur(8px);
+color: var(--cream);
+}
+
+.card-tag {
+font-size: 0.65rem;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(--gold);
+margin-bottom: 0.4rem;
+}
+
+.card-title {
+font-family: 'DM Serif Display', serif;
+font-size: 1rem;
+margin-bottom: 0.3rem;
+}
+
+.card-sub { font-size: 0.78rem; color: rgba(245,240,232,0.5); }
+
+.card-badge {
+display: inline-block;
+background: var(--rust);
+color: var(--cream);
+font-size: 0.62rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+padding: 0.2rem 0.6rem;
+border-radius: 2px;
+margin-top: 0.6rem;
+}
+
+.card-1 { top: 15%; left: 8%; animation: float1 5s ease-in-out infinite; }
+.card-2 { bottom: 18%; right: 6%; animation: float2 6s ease-in-out infinite; }
+.card-3 { top: 50%; left: 50%; transform: translate(-50%,-50%); width: 240px; text-align: center; }
+
+.big-number {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 8rem;
+color: rgba(245,240,232,0.06);
+position: absolute;
+bottom: 1rem;
+right: 1rem;
+line-height: 1;
+letter-spacing: -0.02em;
+user-select: none;
+}
+
+@keyframes float1 {
+0%,100% { transform: translateY(0px); }
+50% { transform: translateY(-12px); }
+}
+@keyframes float2 {
+0%,100% { transform: translateY(0px); }
+50% { transform: translateY(10px); }
+}
+
+/* ── MARQUEE ── */
+.marquee-wrap {
+background: var(--ink);
+padding: 1rem 0;
+overflow: hidden;
+white-space: nowrap;
+}
+
+.marquee-track {
+display: inline-flex;
+gap: 2rem;
+animation: marquee 20s linear infinite;
+}
+
+.marquee-item {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 0.95rem;
+letter-spacing: 0.15em;
+color: var(--cream);
+opacity: 0.4;
+flex-shrink: 0;
+}
+
+.marquee-dot {
+color: var(--rust);
+opacity: 1 !important;
+}
+
+@keyframes marquee {
+0% { transform: translateX(0); }
+100% { transform: translateX(-50%); }
+}
+
+/* ── SERVICES ── */
+.section {
+padding: 6rem 5rem;
+}
+
+.section-label {
+font-size: 0.72rem;
+letter-spacing: 0.22em;
+text-transform: uppercase;
+color: var(--rust);
+margin-bottom: 1rem;
+display: flex;
+align-items: center;
+gap: 0.8rem;
+}
+
+.section-label::before {
+content: '';
+width: 24px;
+height: 1px;
+background: var(--rust);
+}
+
+.section-title {
+font-family: 'Bebas Neue', sans-serif;
+font-size: clamp(2.5rem, 4vw, 3.8rem);
+line-height: 0.95;
+letter-spacing: 0.02em;
+margin-bottom: 1rem;
+}
+
+.section-title em {
+font-family: 'DM Serif Display', serif;
+font-style: italic;
+color: var(--rust);
+}
+
+.services-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 0;
+margin-top: 4rem;
+border: 1px solid rgba(15,13,10,0.1);
+}
+
+.service-card {
+padding: 2.5rem;
+border-right: 1px solid rgba(15,13,10,0.1);
+border-bottom: 1px solid rgba(15,13,10,0.1);
+transition: background 0.3s;
+cursor: default;
+position: relative;
+overflow: hidden;
+}
+
+.service-card:nth-child(3n) { border-right: none; }
+.service-card:nth-last-child(-n+3) { border-bottom: none; }
+
+.service-card::before {
+content: '';
+position: absolute;
+inset: 0;
+background: var(--ink);
+transform: scaleY(0);
+transform-origin: bottom;
+transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+z-index: 0;
+}
+
+.service-card:hover::before { transform: scaleY(1); }
+
+.service-card > * { position: relative; z-index: 1; }
+
+.service-card:hover .service-num,
+.service-card:hover .service-name,
+.service-card:hover .service-desc { color: var(--cream); }
+
+.service-card:hover .service-tag { background: var(--rust); color: var(--cream); }
+
+.service-num {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 3rem;
+color: rgba(15,13,10,0.08);
+line-height: 1;
+margin-bottom: 1rem;
+transition: color 0.3s;
+}
+
+.service-name {
+font-family: 'DM Serif Display', serif;
+font-size: 1.3rem;
+margin-bottom: 0.8rem;
+transition: color 0.3s;
+}
+
+.service-desc {
+font-size: 0.875rem;
+line-height: 1.65;
+color: var(--muted);
+transition: color 0.3s;
+margin-bottom: 1.2rem;
+}
+
+.service-tag {
+display: inline-block;
+border: 1px solid rgba(15,13,10,0.15);
+font-size: 0.65rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+padding: 0.25rem 0.7rem;
+border-radius: 2px;
+transition: all 0.3s;
+}
+
+/* ── HOW IT WORKS ── */
+.how-section {
+background: var(--slate);
+color: var(--cream);
+padding: 6rem 5rem;
+}
+
+.how-section .section-label { color: var(--gold); }
+.how-section .section-label::before { background: var(--gold); }
+
+.steps-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 3rem;
+margin-top: 4rem;
+}
+
+.step {
+position: relative;
+opacity: 0;
+animation: fadeUp 0.6s forwards;
+}
+
+.step:nth-child(1) { animation-delay: 0.1s; }
+.step:nth-child(2) { animation-delay: 0.25s; }
+.step:nth-child(3) { animation-delay: 0.4s; }
+.step:nth-child(4) { animation-delay: 0.55s; }
+
+.step-arrow {
+position: absolute;
+top: 1.5rem;
+right: -1.8rem;
+color: rgba(245,240,232,0.2);
+font-size: 1.2rem;
+}
+
+.step:last-child .step-arrow { display: none; }
+
+.step-num {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 4rem;
+color: rgba(245,240,232,0.07);
+line-height: 1;
+margin-bottom: 0.8rem;
+}
+
+.step-icon {
+width: 42px;
+height: 42px;
+background: var(--rust);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.1rem;
+margin-bottom: 1.2rem;
+}
+
+.step-title {
+font-family: 'DM Serif Display', serif;
+font-size: 1.15rem;
+margin-bottom: 0.6rem;
+}
+
+.step-desc {
+font-size: 0.85rem;
+line-height: 1.65;
+color: rgba(245,240,232,0.55);
+}
+
+/* ── DOMAINS ── */
+.domains-section { padding: 6rem 5rem; }
+
+.domains-grid {
+display: flex;
+flex-wrap: wrap;
+gap: 0.6rem;
+margin-top: 3rem;
+}
+
+.domain-pill {
+padding: 0.7rem 1.4rem;
+border: 1px solid rgba(15,13,10,0.15);
+border-radius: 100px;
+font-size: 0.82rem;
+cursor: pointer;
+transition: all 0.2s;
+letter-spacing: 0.02em;
+}
+
+.domain-pill:hover, .domain-pill.active {
+background: var(--ink);
+color: var(--cream);
+border-color: var(--ink);
+}
+
+.domain-pill.featured {
+background: var(--rust);
+color: var(--cream);
+border-color: var(--rust);
+}
+
+/* ── TESTIMONIALS ── */
+.testimonials-section {
+background: var(--ink);
+color: var(--cream);
+padding: 6rem 5rem;
+}
+
+.testimonials-section .section-label { color: var(--gold); }
+.testimonials-section .section-label::before { background: var(--gold); }
+
+.testimonials-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1.5rem;
+margin-top: 4rem;
+}
+
+.testimonial-card {
+background: rgba(245,240,232,0.04);
+border: 1px solid rgba(245,240,232,0.08);
+border-radius: 4px;
+padding: 2rem;
+transition: border-color 0.3s, background 0.3s;
+}
+
+.testimonial-card:hover {
+border-color: rgba(201,76,30,0.4);
+background: rgba(245,240,232,0.06);
+}
+
+.testimonial-quote {
+font-family: 'DM Serif Display', serif;
+font-style: italic;
+font-size: 1rem;
+line-height: 1.65;
+color: rgba(245,240,232,0.8);
+margin-bottom: 1.5rem;
+}
+
+.testimonial-author {
+display: flex;
+align-items: center;
+gap: 0.8rem;
+}
+
+.author-avatar {
+width: 38px;
+height: 38px;
+border-radius: 50%;
+background: var(--rust);
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: 'Bebas Neue', sans-serif;
+font-size: 1rem;
+color: var(--cream);
+}
+
+.author-name {
+font-size: 0.85rem;
+font-weight: 500;
+color: var(--cream);
+}
+
+.author-info {
+font-size: 0.72rem;
+color: rgba(245,240,232,0.4);
+letter-spacing: 0.08em;
+}
+
+.stars {
+color: var(--gold);
+font-size: 0.75rem;
+margin-bottom: 1rem;
+letter-spacing: 0.1em;
+}
+
+/* ── PRICING ── */
+.pricing-section { padding: 6rem 5rem; }
+
+.pricing-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1.5rem;
+margin-top: 4rem;
+}
+
+.pricing-card {
+border: 1px solid rgba(15,13,10,0.12);
+border-radius: 4px;
+padding: 2.5rem;
+position: relative;
+transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.pricing-card:hover {
+transform: translateY(-6px);
+box-shadow: 0 20px 40px rgba(15,13,10,0.1);
+}
+
+.pricing-card.featured {
+background: var(--ink);
+color: var(--cream);
+border-color: transparent;
+}
+
+.pricing-badge {
+position: absolute;
+top: -0.7rem;
+left: 50%;
+transform: translateX(-50%);
+background: var(--rust);
+color: var(--cream);
+font-size: 0.65rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+padding: 0.25rem 0.8rem;
+border-radius: 2px;
+}
+
+.pricing-tier {
+font-size: 0.72rem;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(--muted);
+margin-bottom: 1rem;
+}
+
+.pricing-card.featured .pricing-tier { color: rgba(245,240,232,0.5); }
+
+.pricing-price {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 3.5rem;
+letter-spacing: 0.02em;
+line-height: 1;
+margin-bottom: 0.3rem;
+}
+
+.pricing-period { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.5rem; }
+.pricing-card.featured .pricing-period { color: rgba(245,240,232,0.45); }
+
+.pricing-features {
+list-style: none;
+margin-bottom: 2rem;
+display: flex;
+flex-direction: column;
+gap: 0.7rem;
+}
+
+.pricing-features li {
+font-size: 0.85rem;
+display: flex;
+align-items: center;
+gap: 0.6rem;
+color: var(--muted);
+}
+
+.pricing-card.featured .pricing-features li { color: rgba(245,240,232,0.65); }
+
+.pricing-features li::before {
+content: '✓';
+color: var(--rust);
+font-weight: 700;
+font-size: 0.9rem;
+}
+
+.pricing-btn {
+width: 100%;
+padding: 0.85rem;
+border: 1px solid var(--ink);
+background: transparent;
+color: var(--ink);
+font-family: 'DM Sans', sans-serif;
+font-size: 0.82rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+cursor: pointer;
+border-radius: 2px;
+transition: all 0.2s;
+}
+
+.pricing-btn:hover { background: var(--ink); color: var(--cream); }
+
+.pricing-card.featured .pricing-btn {
+background: var(--rust);
+border-color: var(--rust);
+color: var(--cream);
+}
+
+.pricing-card.featured .pricing-btn:hover { background: var(--gold); border-color: var(--gold); }
+
+/* ── CTA ── */
+.cta-section {
+background: var(--rust);
+padding: 5rem;
+display: grid;
+grid-template-columns: 1fr auto;
+align-items: center;
+gap: 3rem;
+}
+
+.cta-title {
+font-family: 'Bebas Neue', sans-serif;
+font-size: clamp(2.5rem, 4vw, 4rem);
+color: var(--cream);
+letter-spacing: 0.02em;
+line-height: 0.95;
+}
+
+.cta-title em {
+font-family: 'DM Serif Display', serif;
+font-style: italic;
+}
+
+.cta-sub {
+margin-top: 1rem;
+color: rgba(245,240,232,0.7);
+font-size: 0.95rem;
+max-width: 480px;
+}
+
+.cta-actions { display: flex; flex-direction: column; gap: 0.8rem; align-items: center; }
+
+.btn-white {
+background: var(--cream);
+color: var(--rust);
+padding: 1rem 2.5rem;
+border: none;
+border-radius: 2px;
+font-family: 'DM Sans', sans-serif;
+font-size: 0.85rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+cursor: pointer;
+white-space: nowrap;
+transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,13,10,0.2); }
+
+.cta-note {
+font-size: 0.72rem;
+color: rgba(245,240,232,0.5);
+letter-spacing: 0.08em;
+text-align: center;
+}
+
+/* ── FOOTER ── */
+footer {
+background: var(--ink);
+color: var(--cream);
+padding: 3rem 5rem 2rem;
+display: grid;
+grid-template-columns: 1.5fr 1fr 1fr 1fr;
+gap: 3rem;
+}
+
+.footer-brand {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 1.8rem;
+letter-spacing: 0.08em;
+margin-bottom: 0.8rem;
+}
+
+.footer-brand span { color: var(--rust); }
+.footer-tagline { font-size: 0.82rem; color: rgba(245,240,232,0.4); line-height: 1.6; }
+
+.footer-col h4 {
+font-size: 0.7rem;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: rgba(245,240,232,0.35);
+margin-bottom: 1rem;
+}
+
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+
+.footer-col a {
+text-decoration: none;
+color: rgba(245,240,232,0.6);
+font-size: 0.85rem;
+transition: color 0.2s;
+}
+
+.footer-col a:hover { color: var(--cream); }
+
+.footer-bottom {
+background: var(--ink);
+border-top: 1px solid rgba(245,240,232,0.07);
+padding: 1.2rem 5rem;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.footer-bottom p {
+font-size: 0.75rem;
+color: rgba(245,240,232,0.3);
+letter-spacing: 0.06em;
+}
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+nav { padding: 1.2rem 1.5rem; }
+.nav-links { display: none; }
+.hero { grid-template-columns: 1fr; }
+.hero-right { min-height: 340px; }
+.hero-left { padding: 4rem 1.5rem; }
+.section, .how-section, .domains-section, .pricing-section, .testimonials-section { padding: 4rem 1.5rem; }
+.services-grid, .pricing-grid, .testimonials-grid { grid-template-columns: 1fr; }
+.steps-grid { grid-template-columns: 1fr 1fr; }
+.cta-section { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+footer { grid-template-columns: 1fr 1fr; gap: 2rem; padding: 2.5rem 1.5rem; }
+.footer-bottom { padding: 1rem 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+</style>
+
+</head>  
+<body>  <!-- NAV -->  <nav>  
+  <a class="nav-logo" href="#">Dyna<span>Fluxa</span></a>  
+  <ul class="nav-links">  
+    <li><a href="#services">Services</a></li>  
+    <li><a href="#how">Process</a></li>  
+    <li><a href="#domains">Domains</a></li>  
+    <li><a href="#pricing">Pricing</a></li>  
+    <li><a href="#contact">contact</a></li>
+    <li><a href="#">By SIVABALAN A</a></li> 
+  </ul>  
+  
+</nav>  <!-- HERO -->  <section class="hero">  
+  <div class="hero-left">  
+    <div class="hero-eyebrow">ECE Final Year Projects, Expertly Crafted</div>  
+    <h1 class="hero-title">  
+      Build ECE Projects  
+      <em class="hero-title-italic">That Actually Impress.</em>  
+    </h1>  
+    <p class="hero-sub">We help ECE final year students design, build, and deliver outstanding electronics & communication projects — from circuit design to full documentation. Your grade. Our expertise.</p>  
+    <div class="hero-actions">  
+      <a class="btn-ghost" href="#how">See How It Works</a>  
+    </div>  
+    <div class="hero-stats">  
+      <div>  
+        <span class="stat-num">200+</span>  
+        <span class="stat-label">Projects Delivered</span>  
+      </div>  
+      <div>  
+        <span class="stat-num">98%</span>  
+        <span class="stat-label">On-Time Rate</span>  
+      </div>  
+      <div>  
+        <span class="stat-num">4.5★</span>  
+        <span class="stat-label">Avg. Rating</span>  
+      </div>  
+    </div>  
+  </div>    <div class="hero-right">  
+    <div class="floating-card card-1">  
+      <div class="card-tag">Submitted ✓</div>  
+      <div class="card-title">Smart Power Grid Monitor</div>  
+      <div class="card-sub">BE Electronics & Communication</div>  
+      <span class="card-badge">First Class</span>  
+    </div>  
+    <div class="floating-card card-3">  
+      <div class="card-tag">In Progress</div>  
+      <div class="card-title">Wireless Sensor Network</div>  
+      <div class="card-sub">BE ECE — IoT & Embedded</div>  
+      <div style="margin-top:0.8rem;background:rgba(245,240,232,0.1);border-radius:3px;height:4px;overflow:hidden;">  
+        <div style="height:100%;width:72%;background:var(--rust);border-radius:3px;"></div>  
+      </div>  
+      <div style="font-size:0.65rem;color:rgba(245,240,232,0.4);margin-top:0.4rem;">72% complete</div>  
+    </div>  
+    <div class="floating-card card-2">  
+      <div class="card-tag">New Request</div>  
+      <div class="card-title">VLSI-Based Signal Processor</div>  
+      <div class="card-sub">BE ECE — VLSI Design</div>  
+      <span class="card-badge">Deadline: 3 weeks</span>  
+    </div>  
+    <div class="big-number">FY</div>  
+  </div>  
+</section>  <!-- MARQUEE -->  <div class="marquee-wrap">  
+  <div class="marquee-track">  
+    <span class="marquee-item">VLSI DESIGN</span>  
+    <span class="marquee-item marquee-dot">✦</span>  
+    <span class="marquee-item">EMBEDDED SYSTEMS</span>  
+    <span class="marquee-item marquee-dot">✦</span>  
+    <span class="marquee-item">SIGNAL PROCESSING</span>  
+    <span class="marquee-item marquee-dot">✦</span>  
+    <span class="marquee-item">IOT & WIRELESS</span>  
+    <span class="marquee-item marquee-dot">✦</span>  
+    <span class="marquee-item">ANTENNA DESIGN</span>  
+    <span class="marquee-item marquee-dot">✦</span>  
+    <span class="marquee-item">COMMUNICATION SYSTEMS</span>  
+    <span class="marquee-item marquee-dot">✦</span>  
+    <span class="marquee-item">POWER ELECTRONICS</span>  
+    <span class="marquee-item marquee-dot">✦</span>  
+    <span class="marquee-item">ROBOTICS & CONTROL</span>  
+    <span class="marquee-item marquee-dot">✦</span>  
+    <span class="marquee-item">VLSI DESIGN</span>  
+    <span class="marquee-item marquee-dot">✦</span>  
+    <span class="marquee-item">EMBEDDED SYSTEMS</span>  
+    <span class="marquee-item marquee-dot">✦</span>  
+    <span class="marquee-item">SIGNAL PROCESSING</span>  
+    <span class="marquee-item marquee-dot">✦</span>  
+    <span class="marquee-item">IOT & WIRELESS</span>  
+    <span class="marquee-item marquee-dot">✦</span>  
+    <span class="marquee-item">ANTENNA DESIGN</span>  
+    <span class="marquee-item marquee-dot">✦</span>  
+    <span class="marquee-item">COMMUNICATION SYSTEMS</span>  
+    <span class="marquee-item marquee-dot">✦</span>  
+    <span class="marquee-item">POWER ELECTRONICS</span>  
+    <span class="marquee-item marquee-dot">✦</span>  
+    <span class="marquee-item">ROBOTICS & CONTROL</span>  
+    <span class="marquee-item marquee-dot">✦</span>  
+  </div>  
+
+</div>  <!-- SERVICES -->  <section class="section" id="services">  
+  <div class="section-label">What We Do</div>  
+  <h2 class="section-title">Every Service You Need<br>to <em>Graduate Strong</em></h2>    <div class="services-grid">  
+    <div class="service-card">  
+      <div class="service-num">01</div>  
+      <div class="service-name">Full Project Development</div>  
+      <p class="service-desc">End-to-end build of your final year project — from architecture design to a fully working, tested, and deployable system.</p>  
+      <span class="service-tag">Most Popular</span>  
+    </div>  
+    <div class="service-card">  
+      <div class="service-num">02</div>  
+      <div class="service-name">Research & Documentation</div>  
+      <p class="service-desc">Comprehensive project reports, literature reviews, system design docs, and abstract writing aligned with your institution's format.</p>  
+      <span class="service-tag">IEEE / APA</span>  
+    </div>  
+    <div class="service-card">  
+      <div class="service-num">03</div>  
+      <div class="service-name">Code Review & Fixes</div>  
+      <p class="service-desc">Already written code? We debug, optimize, and refactor your existing project to ensure it's clean, efficient, and presentation-ready.</p>  
+      <span class="service-tag">Quick Turnaround</span>  
+    </div>  
+    <div class="service-card">  
+      <div class="service-num">04</div>  
+      <div class="service-name">PPT & Presentation</div>  
+      <p class="service-desc">Professional presentation decks designed to impress your panel — structured, visual, and tailored to your project's key highlights.</p>  
+      <span class="service-tag">Viva Ready</span>  
+    </div>  
+    <div class="service-card">  
+      <div class="service-num">05</div>  
+      <div class="service-name">Project Topic Selection</div>  
+      <p class="service-desc">Not sure what to build? We guide you to a unique, achievable, and high-scoring project idea suited to your skills and domain.</p>  
+      <span class="service-tag">Free Consultation</span>  
+    </div>  
+    <div class="service-card">  
+      <div class="service-num">06</div>  
+      <div class="service-name">Demo & Viva Coaching</div>  
+      <p class="service-desc">We prepare you to confidently demo your project and handle every technical question your examiner might throw at you.</p>  
+      <span class="service-tag">Live Sessions</span>  
+    </div>  
+  </div>  
+</section>  <!-- HOW IT WORKS -->  <section class="how-section" id="how">  
+  <div class="section-label">The Process</div>  
+  <h2 class="section-title" style="color:var(--cream);">Simple as <em style="color:var(--gold);">1, 2, 3, 4</em></h2>    <div class="steps-grid">  
+    <div class="step">  
+      <div class="step-num">01</div>  
+      <div class="step-icon">📋</div>  
+      <div class="step-title">Share Requirements</div>  
+      <p class="step-desc">Tell us your domain, tech stack preferences, deadline, and any guidelines from your institution.</p>  
+      <span class="step-arrow">→</span>  
+    </div>  
+    <div class="step">  
+      <div class="step-num">02</div>  
+      <div class="step-icon">🤝</div>  
+      <div class="step-title">Get Matched</div>  
+      <p class="step-desc">We assign you an expert developer with relevant domain experience. You get a quote and timeline within 24 hours.</p>  
+      <span class="step-arrow">→</span>  
+    </div>  
+    <div class="step">  
+      <div class="step-num">03</div>  
+      <div class="step-icon">⚙️</div>  
+      <div class="step-title">We Build It</div>  
+      <p class="step-desc">Your project is built with regular updates and milestone check-ins so you're always in the loop.</p>  
+      <span class="step-arrow">→</span>  
+    </div>  
+    <div class="step">  
+      <div class="step-num">04</div>  
+      <div class="step-icon">🎓</div>  
+      <div class="step-title">You Submit & Shine</div>  
+      <p class="step-desc">Receive full source code, documentation, and presentation. Unlimited revisions until you're 100% confident.</p>  
+    </div>  
+  </div>  
+</section>  <!-- DOMAINS -->  <section class="domains-section" id="domains">  
+  <div class="section-label">Our Expertise</div>  
+  <h2 class="section-title">Every ECE Domain,<br><em>Every Stack</em></h2>  
+  <div class="domains-grid">  
+    <span class="domain-pill featured">📡 Wireless Communication</span>  
+    <span class="domain-pill active">🔌 Embedded Systems</span>  
+    <span class="domain-pill">🧠 VLSI Design</span>  
+    <span class="domain-pill">📶 Signal Processing</span>  
+    <span class="domain-pill">🌿 IoT & Sensor Networks</span>  
+    <span class="domain-pill">🤖 Robotics & Control</span>  
+    <span class="domain-pill">⚡ Power Electronics</span>  
+    <span class="domain-pill">📡 Antenna & RF Design</span>  
+    <span class="domain-pill">🔬 Image & Video Processing</span>  
+    <span class="domain-pill">🏭 Industrial Automation</span>  
+    <span class="domain-pill">🧩 Microcontroller Projects</span>  
+    <span class="domain-pill">📻 Communication Protocols</span>  
+    <span class="domain-pill">🔋 Renewable Energy Systems</span>  
+    <span class="domain-pill">🛰️ Satellite & Radar Systems</span>  
+    <span class="domain-pill">🧬 Biomedical Electronics</span>  
+    <span class="domain-pill">🚗 Automotive Electronics</span>  
+    <span class="domain-pill">🔒 Hardware Security</span>  
+    <span class="domain-pill">☁️ Edge & Fog Computing</span>  
+    <span class="domain-pill">🎛️ Digital Circuit Design</span>  
+    <span class="domain-pill">🗣️ Speech Processing</span>  
+  </div>  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynafluxa</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+}
+
+/* BUTTON */
+.btn {
+  padding: 12px 20px;
+  background: #c94c1e;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0; top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+  background: white;
+  margin: 5% auto;
+  padding: 20px;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 8px;
+}
+
+.close {
+  float: right;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* FORM */
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+}
+
+button.submit {
+  margin-top: 15px;
+  width: 100%;
+  padding: 12px;
+  background: #c94c1e;
+  color: white;
+  border: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<h1 style="text-align:center;margin-top:50px;">Dynafluxa Projects</h1>
+
+<div style="text-align:center;margin-top:20px;">
+  <button class="btn" onclick="openForm('General')">Order Your Project</button>
+</div>
+
+<!-- PRICING -->
+<div style="display:flex;gap:20px;justify-content:center;margin-top:40px;flex-wrap:wrap;">
+  <button class="btn" onclick="openForm('Starter')">Starter</button>
+  <button class="btn" onclick="openForm('Professional')">Professional</button>
+  <button class="btn" onclick="openForm('Express')">Express</button>
+</div>
+
+<!-- MODAL FORM -->
+<div id="orderModal" class="modal">
+
+  <div class="modal-content">
+    <span class="close" onclick="closeForm()">&times;</span>
+
+    <h2>Place Order</h2>
+
+    <p id="planText"><b>Plan:</b> Not Selected</p>
+
+    <form id="orderForm">
+
+      <label>Name</label>
+      <input type="text" id="name" required>
+
+      <label>Phone</label>
+      <input type="tel" id="phone" required>
+
+      <label>Email</label>
+      <input type="email" id="email">
+
+      <label>Domain</label>
+      <select id="domain">
+        <option>Embedded Systems</option>
+        <option>IoT</option>
+        <option>VLSI</option>
+      </select>
+
+      <label>Project Type</label>
+      <select id="type">
+        <option>Basic</option>
+        <option>Advanced</option>
+        <option>AI Based</option>
+      </select>
+
+      <label>Deadline</label>
+      <input type="date" id="deadline">
+
+      <label>Extra</label>
+      <textarea id="extra"></textarea>
+
+      <button type="submit" class="submit">Submit Order</button>
+
+    </form>
+  </div>
+
+</div>
+
+<script>
+
+let selectedPlan = "Not Selected";
+
+// OPEN MODAL
+function openForm(plan){
+  selectedPlan = plan;
+  document.getElementById("planText").innerHTML = "<b>Plan:</b> " + plan;
+  document.getElementById("orderModal").style.display = "block";
+}
+
+// CLOSE MODAL
+function closeForm(){
+  document.getElementById("orderModal").style.display = "none";
+}
+
+// SUBMIT FORM
+document.getElementById("orderForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+  let email = document.getElementById("email").value;
+  let domain = document.getElementById("domain").value;
+  let type = document.getElementById("type").value;
+  let deadline = document.getElementById("deadline").value;
+  let extra = document.getElementById("your idea").value;
+
+  let msg = `🔥 New Order
+
+Plan: ${selectedPlan}
+Name: ${name}
+Phone: ${phone}
+Email: ${email}
+
+Domain: ${domain}
+Type: ${type}
+Deadline: ${deadline}
+
+Extra:
+${extra}`;
+
+  let url = "https://wa.me/9080377425?text=" + encodeURIComponent(msg);
+  window.open(url, "_blank");
+
+});
+
+</script>
+
+</body>
+</html>
+</section>  <!-- TESTIMONIALS -->  <section class="testimonials-section" id="reviews">  
+  <div class="section-label">Student Stories</div>  
+  <h2 class="section-title" style="color:var(--cream);">Real Students,<br><em style="color:var(--gold);">Real Grades</em></h2>  
+  <div class="testimonials-grid">  
+    <div class="testimonial-card">  
+      <div class="stars">★★★★★</div>  
+      <p class="testimonial-quote">"I was struggling with my VLSI project on Cadence. ProjectForge delivered a fully simulated ALU design with complete documentation in 12 days. Scored 95/100!"</p>  
+      <div class="testimonial-author">  
+        <div class="author-avatar">AK</div>  
+        <div>  
+          <div class="author-name">Arjun K.</div>  
+          <div class="author-info">BE ECE · NIT Trichy</div>  
+        </div>  
+      </div>  
+    </div>  
+    <div class="testimonial-card">  
+      <div class="stars">★★★★★</div>  
+      <p class="testimonial-quote">"The team built my IoT-based smart irrigation system with Arduino and helped me through the viva. My HOD personally appreciated the circuit design quality."</p>  
+      <div class="testimonial-author">  
+        <div class="author-avatar">PS</div>  
+        <div>  
+          <div class="author-name">Nirmal p.</div>  
+          <div class="author-info">BE ECE · Anna University, Villupuram</div>  
+        </div>  
+      </div>  
+    </div>  
+    <div class="testimonial-card">  
+      <div class="stars">★★★★★</div>  
+      <p class="testimonial-quote">"Got my RF antenna simulation project done in 10 days with full MATLAB analysis. They even explained the results clearly so I could handle every question in the viva."</p>  
+      <div class="testimonial-author">  
+        <div class="author-avatar">RM</div>  
+        <div>  
+          <div class="author-name">Rahul M.</div>  
+          <div class="author-info">BE ECE · VTU, Bangalore</div>  
+        </div>  
+      </div>  
+    </div>  
+  </div>  
+</section>  <!-- PRICING -->  <section class="pricing-section" id="pricing">  
+  <div class="section-label">Investment</div>  
+  <h2 class="section-title">Transparent Pricing,<br><em>No Surprises</em></h2>  
+  <div class="pricing-grid">  
+    <div class="pricing-card">  
+      <div class="pricing-tier">Starter</div>  
+      <div class="pricing-price">₹3,999</div>  
+      <div class="pricing-period">One-time · standard delivery</div>  
+      <ul class="pricing-features">  
+        <li>Basic ECE project implementation</li>  
+        <li>Source code + circuit diagrams</li>  
+        <li>15-page project report</li>  
+        <li>2 rounds of revisions</li>  
+        <li>3-week delivery</li>  
+      </ul> 
+    </div>  
+    <div class="pricing-card featured">  
+      <div class="pricing-badge">Best Value</div>  
+      <div class="pricing-tier">Professional</div>  
+      <div class="pricing-price">₹5,999</div>  
+      <div class="pricing-period">One-time · priority delivery</div>  
+      <ul class="pricing-features">  
+        <li>Full advanced ECE project build</li>  
+        <li>Complete documentation suite</li>  
+        <li>PPT presentation deck</li>  
+        <li>Unlimited revisions</li>  
+        <li>Viva prep session (60 min)</li>  
+        <li>2-week delivery</li>  
+      </ul>  
+    </div>  
+    <div class="pricing-card">  
+      <div class="pricing-tier">Express</div>  
+      <div class="pricing-price">₹7,999</div>  
+      <div class="pricing-period">One-time · rush delivery</div>  
+      <ul class="pricing-features">  
+        <li>Everything in Professional</li>  
+        <li>Dedicated senior ECE engineer</li>  
+        <li>Daily progress updates</li>  
+        <li>2 x Viva coaching sessions</li>  
+        <li>7-day delivery guaranteed</li>  
+      </ul>  
+    </div>  
+  </div>  
+</section>  <!-- CTA -->  <section class="cta-section" id="contact">  
+  <div>  
+    <h2 class="cta-title">Don't Miss Your<br><em>Deadline.</em></h2>  
+    <p class="cta-sub">Hundreds of students have trusted ProjectForge to get them across the finish line. Your final year project matters — let's make it count.</p>  
+  </div>  
+  <div class="cta-actions">  
+    <button class="btn-white">Start Your Project Today</button>  
+    <span class="cta-note">Free consultation · No commitment required</span>  
+  </div>  
+</section>  <!-- FOOTER -->  <footer>  
+  <div>  
+    <div class="footer-brand">Dyna<span>Fluxa</span></div>  
+    <p class="footer-tagline">Expert ECE project development for final year students — embedded systems, VLSI, signal processing, IoT, and communication engineering.</p>  
+  </div>  
+  <div class="footer-col">  
+    <h4>Services</h4>  
+    <ul>  
+      <li><a href="#">Full Development</a></li>  
+      <li><a href="#">Documentation</a></li>  
+      <li><a href="#">Code Review</a></li>  
+      <li><a href="#">Presentations</a></li>  
+      <li><a href="#">Viva Coaching</a></li>  
+    </ul>  
+  </div>  
+  <div class="footer-col">  
+    <h4>Domains</h4>  
+    <ul>  
+      <li><a href="#">Embedded Systems</a></li>  
+      <li><a href="#">VLSI Design</a></li>  
+      <li><a href="#">IoT & Wireless</a></li>  
+      <li><a href="#">Signal Processing</a></li>  
+      <li><a href="#">Power Electronics</a></li>  
+    </ul>  
+  </div>  
+  <div class="footer-col">  
+    <h4>Contact</h4>  
+    <ul>  
+      <li><a href="#">WhatsApp :9080377425</a></li>  
+      <li><a href="#">Email    :dynafluxahub@gmail.com</a></li>  
+      <li><a href="#">instagram:dynafluxa</a></li>  
+      <li><a href="#">Telegram :dynafluxa</a></li>  
+    </ul>  
+  </div>  
+</footer>  
+<div class="footer-bottom">  
+  <p>© 2026 Dynafluxa. All rights reserved.</p>  
+  <p>Trusted by 300+ students worldwide.</p>  
+</div>  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>  // Pill interactivity
+document.querySelectorAll('.domain-pill').forEach(pill => {
+pill.addEventListener('click', () => {
+document.querySelectorAll('.domain-pill').forEach(p => p.classList.remove('active'));
+pill.classList.add('active');
+});
+});
+
+// Scroll-triggered fade-in for service cards
+const observer = new IntersectionObserver((entries) => {
+entries.forEach((entry, i) => {
+if (entry.isIntersecting) {
+entry.target.style.opacity = '0';
+entry.target.style.transform = 'translateY(24px)';
+entry.target.style.transition = opacity 0.5s ${i * 0.08}s, transform 0.5s ${i * 0.08}s;
+requestAnimationFrame(() => {
+entry.target.style.opacity = '1';
+entry.target.style.transform = 'translateY(0)';
+});
+observer.unobserve(entry.ta
